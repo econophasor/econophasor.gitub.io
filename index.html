@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#070e1c">
+<meta name="author" content="Dibakar Sigdel">
+<title>EconoPhasor · The pulse of U.S. markets</title>
+<meta name="description" content="Watch nine simulated markets over a year, change six economic scenarios, and explore how EconoPhasor turns market moves into angles.">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="assets/globe.webp" as="image">
+<link rel="stylesheet" href="assets/site.css">
+<script defer src="assets/calibration.js"></script>
+<script defer src="assets/comparison.js"></script>
+<script defer src="assets/model.js"></script>
+<script defer src="assets/export.js"></script>
+<script defer src="assets/cover-dial.js"></script>
+<script defer src="assets/site.js"></script>
+</head>
+<body>
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5.8 4.6q0-2.3 2-1.1l12 7.4q1.9 1.1 0 2.2l-12 7.4q-2 1.2-2-1.1Z"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+  <symbol id="menu" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
+  <symbol id="chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="lines" viewBox="0 0 24 24"><path d="M3 20V4m0 16h18M6 14l4-5 4 3 7-8"/></symbol>
+  <symbol id="wheel" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h9l6-6m-6 6 4 6"/><circle cx="12" cy="12" r="1.5"/></symbol>
+  <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></symbol>
+  <symbol id="signal" viewBox="0 0 54 24"><path d="M1 13h7l5-6 6 10 7-15 6 20 6-14 5 8 4-4h6"/></symbol>
+  <symbol id="bank" viewBox="0 0 24 24"><path d="M2 9 12 3l10 6H2Zm3 3v6m5-6v6m4-6v6m5-6v6M2 21h20"/></symbol>
+  <symbol id="fiscal" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="12" cy="12" r="3.4"/><path d="M5 12h.5m13 0h.5"/></symbol>
+  <symbol id="oil" viewBox="0 0 24 24"><path d="M12 2c-1 4-7 9-7 13a7 7 0 0 0 14 0c0-4-6-9-7-13ZM8.5 15q.5 3 3 3.5"/></symbol>
+  <symbol id="trade" viewBox="0 0 24 24"><path d="M2 15l10-4 10 4-3 5q-3 2-7 0-4 2-7 0Zm4-2V7h12v6m-8-6V3h4v4m-2 4v7"/></symbol>
+  <symbol id="world" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20M5 5q7 4 14 0M5 19q7-4 14 0"/></symbol>
+  <symbol id="easing" viewBox="0 0 24 24"><path d="M3 5l7 8 4-4 7 9m-7 0h7v-7"/></symbol>
+  <symbol id="gold" viewBox="0 0 24 24"><path d="m8 10 1.5-5h5l1.5 5zM2 19l2-6h6l2 6zm10 0 2-6h6l2 6z"/></symbol>
+  <symbol id="bitcoin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 7h5c4 0 4 5 0 5H9m4 0c4 0 4 5 0 5H8m2-10v10m1-12v2m2-2v2m-2 10v2m2-2v2"/></symbol>
+  <symbol id="dollar" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M15.5 8q-1-1.6-3.6-1.4C7 7 7 11 12 12s5 5 0 5.4q-2.4.2-3.5-1.4M12 5v14"/></symbol>
+  <symbol id="bars" viewBox="0 0 24 24"><path d="M4 20v-6h3v6zm6 0V9h4v11zm7 0V4h3v16z"/></symbol>
+</svg>
+<a href="#atlas" class="skip">Skip to market atlas</a>
+<header><div class="wrap mast">
+  <a class="brand" href="#overview"><img src="assets/mark.svg" width="44" height="44" alt="">EconoPhasor</a>
+  <nav id="nav" aria-label="Main navigation"><a href="#overview" aria-current="location">Overview</a><a href="#atlas">Market atlas</a><a href="#scenarios">Scenarios</a><a href="#guide">Guide</a></nav>
+  <a class="button pdf" aria-label="Download PDF" href="assets/EconoPhasor.pdf" type="application/pdf" download="EconoPhasor.pdf"><svg><use href="#download"/></svg>Download PDF</a>
+  <button id="toggle" class="plain" aria-label="Navigation" aria-controls="nav" aria-expanded="false"><svg><use href="#menu"/></svg></button>
+</div></header>
+<noscript>Enable JavaScript to explore the simulation or download the illustrated PDF.</noscript>
+<main>
+<section id="overview" aria-labelledby="headline">
+  <div class="hero">
+    <canvas id="field" aria-hidden="true"></canvas>
+    <div class="wrap cover">
+      <div class="intro">
+        <div class="kicker"><svg viewBox="0 0 54 24"><use href="#signal"/></svg><span id="heroTag">9 markets &nbsp; · &nbsp; 252 sessions</span></div>
+        <h1 id="headline">The pulse of<br><em>U.S. markets</em></h1>
+        <div class="intro-copy">
+          <p>Explore a synthetic year of stocks, gold, oil and Bitcoin, calibrated to five years of market history.</p>
+          <p id="liveText"></p>
+        </div>
+        <div class="actions">
+          <a class="button fill" href="#atlas">Explore the atlas<svg><use href="#down"/></svg></a>
+          <button class="button outline" data-play><svg><use href="#play"/></svg><span>Play year</span></button>
+        </div>
+        <p class="disclaimer">For educational purposes only. Not financial advice.</p>
+      </div>
+      <div class="art">
+          <div id="coverDial" tabindex="0" role="slider" aria-label="Simulated market session">
+            <div class="subject"><img src="assets/globe.webp" width="1536" height="1024" fetchpriority="high" alt="An illustrated globe with gold trading routes connecting North America to other regions"><canvas id="lights" aria-hidden="true"></canvas></div>
+            <svg viewBox="0 0 600 600" aria-hidden="true"></svg>
+            <span id="dialReadout" aria-hidden="true"></span>
+          </div>
+        </div>
+    </div>
+  </div>
+  <div id="strip" class="wrap">
+    <div class="strip-head"><div><i></i>Synthetic snapshot <span id="snapshot"></span></div><span>Price indexes start at 100 &nbsp; · &nbsp; One-session changes</span></div>
+    <div id="ticker" role="group" aria-label="Select a market in the atlas"></div>
+  </div>
+</section>
+<section class="wrap section" id="atlas" aria-labelledby="atlasTitle">
+  <div id="atlasBox" role="region" aria-labelledby="atlasTitle">
+    <div class="section-head">
+      <h2 id="atlasTitle">Market atlas</h2>
+      <div class="modes"><div class="switch" role="group" aria-label="Atlas view">
+        <button data-mode="paths" aria-pressed="true"><svg><use href="#lines"/></svg>Nine markets</button>
+        <button data-mode="phase" aria-pressed="false"><svg><use href="#wheel"/></svg>Phase wheel</button>
+        <button data-mode="matrix" aria-pressed="false"><svg><use href="#grid"/></svg>Interactions</button>
+      </div><button id="expandBtn" class="plain square" aria-label="Expand atlas" aria-pressed="false" title="Expand atlas"><svg><use href="#expand"/></svg></button></div>
+    </div>
+    <div class="board">
+      <div class="transport">
+        <div class="player"><button class="round" data-play aria-label="Play year"><svg><use href="#play"/></svg></button>
+          <button class="plain prev" data-step="-1" aria-label="Previous session"><svg><use href="#chev"/></svg></button>
+          <output id="stamp">Session 096</output>
+          <button class="plain" data-step="1" aria-label="Next session"><svg><use href="#chev"/></svg></button>
+        </div>
+        <div class="scrub"><input id="scrub" type="range" min="1" max="252" value="96" step="1" aria-label="Simulated session"><div id="ticks"></div></div>
+        <div class="select"><select id="speed" aria-label="Playback speed"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select><svg><use href="#chev"/></svg></div>
+      </div>
+      <div id="events" role="group" aria-label="Jump to a fictional event"></div>
+      <div class="cue">
+        <span><b id="timing"></b> <span id="scenarioCue"></span></span>
+        <a href="#scenarios" id="testEvent" class="text-link">Test this event <svg><use href="#arrow"/></svg></a>
+      </div>
+      <div id="pathsView">
+        <div class="axis"><span>Market</span><div id="months"></div><span>Level</span><span>Change</span></div>
+        <div id="rows"></div>
+      </div>
+      <div id="phaseView" class="split" hidden>
+        <div id="dial"><svg viewBox="0 0 500 500" id="polar" role="img" aria-label="Nine market phasors for the current session"></svg></div>
+        <div class="key"><div class="eyeline">Session moves &nbsp; · &nbsp; Prior 20 sessions</div>
+          <h3>How unusual was the move?</h3>
+          <p>Above-average moves point up, below-average moves point down. Longer arrows show bigger departures from the recent mean. At the far left, opposite extremes can look close. Try stepping back one session from an event.</p>
+          <div id="phaseList"></div>
+        </div>
+      </div>
+      <div id="matrixView" class="split" hidden>
+        <div class="matrix-panel">
+          <div id="statSwitch" class="switch" role="group" aria-label="Interaction measure">
+            <button data-stat="rolling" aria-pressed="true">60 sessions</button>
+            <button data-stat="history" aria-pressed="false">2021–25</button>
+            <button data-stat="holdout" aria-pressed="false">2026</button>
+            <button data-stat="phasor" aria-pressed="false">Phasors</button>
+          </div>
+          <div id="heat" role="group" aria-label="60-session Pearson correlations"></div>
+          <div class="heat-scale"><span>−1</span><i></i><span>+1</span></div>
+        </div>
+        <div class="key"><div class="eyeline" id="measure">Simulated correlation</div><h3 id="pairName"></h3>
+          <div class="scores">
+            <div><span id="scoreLabel"></span><b id="score"></b></div>
+            <div><span id="peerLabel"></span><b id="peer"></b></div>
+          </div>
+          <div id="historyPlot">
+            <div class="track"><div class="vertical"><span>+1</span><span>0</span><span>−1</span></div>
+            <svg viewBox="0 0 500 94" preserveAspectRatio="none" role="img" aria-label="Rolling correlation in the simulation. Dashed line shows the historical correlation." id="trail"></svg>
+            <div class="horizontal"><span>060</span><span>108</span><span>156</span><span>204</span><span>252</span></div></div>
+            <div class="legend"><span>Rolling correlation</span><span id="benchmarkLabel">2021–2025 sample</span></div>
+          </div>
+          <p id="pairDetail"></p>
+          <button type="button" id="toWindow" class="text-link" hidden>Show first 60 sessions <svg><use href="#arrow"/></svg></button>
+          <p id="scoreGuide"></p>
+          <div class="pair-controls"><label>First market<select id="first"></select></label><label>Second market<select id="second"></select></label></div>
+        </div>
+      </div>
+      <div class="insight">
+        <div class="insight-title"><div class="eyeline" id="assetGroup"></div><h3 id="assetTitle"></h3></div>
+        <p id="detail"></p>
+        <div class="year-move"><span>Since start</span><b id="change"></b></div>
+      </div>
+    </div>
+    <div class="below"><span id="hint">Select a market or drag across its path. Each row uses its own vertical scale.</span>
+      <a href="#method" id="methodBtn">How to read the atlas <svg><use href="#arrow"/></svg></a></div>
+  </div>
+</section>
+<section id="scenarios" class="wrap section ruled" aria-labelledby="labTitle">
+  <div class="kicker">Six fictional events</div>
+  <div class="section-head"><h2 id="labTitle">Scenario lab</h2>
+    <div class="options"><button class="outline small" id="none">All events off</button><button class="outline small" id="reset">Restore preset</button></div>
+  </div>
+  <p class="lead">Choose an event, change its strength and compare two paths. Both use the same background fluctuations. The dashed path leaves out only the event you selected.</p>
+  <div class="lab board">
+    <div id="eventList" role="group" aria-label="Choose a scenario"></div>
+    <div class="experiment">
+      <div class="scenario-top"><div><div class="eyeline" id="eventGroup"></div><h3 id="eventTitle"></h3></div><button id="toEvent" class="text-link">Jump to event <svg><use href="#arrow"/></svg></button></div>
+      <p id="story"></p>
+      <div class="tuning"><label for="strength">Event strength</label><input type="range" id="strength" step="5" min="0" max="150" value="100"><output for="strength" id="amount">100%</output><button id="mute" class="outline small">Turn off</button></div>
+      <div class="compare-top">
+        <div class="select"><select id="compareAsset" aria-label="Market to compare"></select><svg><use href="#chev"/></svg></div>
+        <div class="legend"><span>With settings</span><span>Without event</span></div>
+      </div>
+      <div id="comparePlot"><div id="axes" aria-hidden="true"></div><div id="locator"><i></i><i></i></div>
+        <input type="range" min="1" max="252" step="1" id="inspect" value="96" aria-label="Inspect a session in the scenario chart">
+      </div>
+      <div class="compare-stats">
+        <div><span>Session</span><b id="when"></b></div><div><span>With settings</span><b id="levelA"></b></div>
+        <div><span>Without event</span><b id="levelB"></b></div><div><span>Difference</span><b id="delta"></b></div>
+      </div>
+      <p id="howDiff"></p>
+    </div>
+  </div>
+  <div class="below"><span>100% applies the preset effect. For educational purposes only. Not financial advice.</span>
+    <a class="export" href="assets/EconoPhasor-synthetic-year.csv" download="EconoPhasor-synthetic-year.csv" type="text/csv"><svg><use href="#download"/></svg>Download scenario CSV</a>
+  </div>
+</section>
+<section class="section wrap ruled" id="guide" aria-labelledby="guideTitle">
+  <div><div class="kicker">Reading guide</div><h2 id="guideTitle">Inside the<br> model</h2>
+    <p class="lead">Real data inform the simulation. The paths and events are fictional. For educational purposes only. Not financial advice.</p>
+    <a class="text-link" href="assets/EconoPhasor.pdf" type="application/pdf" download="EconoPhasor.pdf"><svg><use href="#download"/></svg>Download the preset atlas</a>
+    <div class="bench">
+      <div class="eyeline">Daily volatility</div>
+      <h3>History and your year</h3>
+      <table><thead><tr><th scope="col">Market</th><th scope="col">2021–25</th><th scope="col">Model</th></tr></thead><tbody id="volatility"></tbody></table>
+      <p>Standard deviation of daily changes. Prices use log returns in percent, the yield uses basis points and VIX uses points. The model column covers your full 252 sessions.</p>
+    </div>
+  </div>
+  <div class="notes">
+    <details id="method" open><summary>What does the market year represent?</summary>
+      <p>The model starts at session 0 and advances through 252 invented trading sessions. Each month contains 21 sessions, with no separate observations for weekends or holidays. Bitcoin is sampled on the same clock for comparison. Playing past session 252 restarts the illustration.</p>
+      <p>Seven indexed paths begin at 100. A level of 110 means the modeled price has risen 10% since the start. The 10-year Treasury is a yield in percent. Its changes are in basis points. Volatility is in VIX points. The change column shows simple percentage changes for indexes, basis points for the yield and points for VIX. Each compares the current session with the preceding one.</p>
+      <p>Compare direction and timing across the nine paths. Each row fits its own range. The small charts on the cover show up to 30 consecutive levels ending at the selected session. Their colors reflect the last change. The globe and background lines are decorative.</p>
+    </details>
+    <details id="history"><summary>Which data come from real markets?</summary>
+      <p>The calibration sample covers 2021–2025. Of 1,255 S&amp;P 500 trading sessions, 1,229 had data for all nine markets on both that date and the preceding stock session. We omit incomplete pairs and never substitute a zero change.</p>
+      <p>We reserved a later period to see how the relationships changed. The 2026 comparison covers January 2 to December 24, with 243 complete daily changes out of 247 stock sessions. This sample is excluded from the model fit.</p>
+      <p>Seven series come through the Federal Reserve Bank of St. Louis’s FRED service. They are the <a href="https://fred.stlouisfed.org/series/SP500">S&amp;P 500</a>, <a href="https://fred.stlouisfed.org/series/NASDAQ100">Nasdaq-100</a>, <a href="https://fred.stlouisfed.org/series/DCOILWTICO">WTI spot price</a>, <a href="https://fred.stlouisfed.org/series/CBBTCUSD">Coinbase Bitcoin</a>, <a href="https://fred.stlouisfed.org/series/DTWEXBGS">broad dollar index</a>, <a href="https://fred.stlouisfed.org/series/DGS10">10-year Treasury yield</a> and <a href="https://fred.stlouisfed.org/series/VIXCLS">Cboe VIX</a>.</p>
+      <p>Two U.S. dollar fund values stand in for markets. We use daily net asset values from the <a href="https://www.ishares.com/us/products/239561/ishares-gold-trust-fund">iShares Gold Trust (IAU)</a> and the <a href="https://www.ishares.com/us/products/244048/ishares-core-msci-total-international-stock-etf">iShares international equity fund (IXUS)</a>. Cash distributions are added back to the fund values when calculating changes. U.S. equity price indexes exclude dividends.</p>
+      <p>These series have different pricing times. For example, Friday to Monday includes weekend trading in Bitcoin. Matching calendar dates cannot fully synchronize all nine markets. The site uses saved summary statistics and makes no live price requests.</p>
+    </details>
+    <details><summary>Why do large moves sometimes cluster?</summary>
+      <p>The model estimates how the nine markets vary together in two groups. One contains <span id="lowCount"></span> sessions with a previous VIX below 20. The other contains <span id="highCount"></span> sessions with a previous VIX at or above 20. This cutoff is a modeling choice. The previous simulated VIX before event adjustments selects the group for the next draw.</p>
+      <p>Each draw shares a random scale across markets, allowing occasional large moves. Large background moves tend to increase the size of later fluctuations. The log of VIX tends back toward a historical center and also responds to the size of an equity surprise. The Treasury yield drifts slowly toward the sample median.</p>
+      <p>The model halves the historical average log return for each price series to limit the influence of a short sample. The seed, shock sizes and persistence settings are illustrative. A single simulated year can differ substantially from the five-year sample, especially during extremes.</p>
+    </details>
+    <details><summary>How well does the simulation match history?</summary>
+      <p>We compared 500 different synthetic years with the same data used to calibrate the model. We used these checks to refine the simulation, so they measure how closely it reproduces the sample. They cannot establish forecasting accuracy.</p>
+      <p>With all six events at their preset strength, the median simulated correlation for each pair differed from the historical value by <strong>0.018</strong> on average across the 36 pairs. The single year shown here has a larger average gap of 0.048. We selected it to illustrate a mix of conditions.</p>
+      <p>Against the separate 2026 sample through December 24, the average correlation gap for those same simulations grew to <strong>0.171</strong>. For example, the S&amp;P 500 and WTI correlation changed from +0.136 to −0.347. WTI daily volatility rose from 2.24% to 3.92%. A model calibrated on one period can miss changes like these.</p>
+      <p>VIX remains a challenge. The historical daily change had a standard deviation of 1.83 points. The median across synthetic years was 1.63 points, while the illustrated preset reached 2.37 points. These differences are a reminder that each path is one example.</p>
+    </details>
+    <details><summary>What changes when I adjust a scenario?</summary>
+      <p>The six fictional shocks are added to a fixed background. Their signs and sizes are assumptions about how markets might respond. A setting of 0% removes a shock. At 150% the model applies one and a half times its preset displacement.</p>
+      <p>Shocks shift log price levels, yields or volatility. Part of the shift fades over the following sessions. Effects on VIX fade toward zero. Event adjustments are kept separate from the background volatility process, so both paths use the same random draws. An event can push in one direction while other influences move the total the other way. The settings illustrate possible outcomes and have no estimated probabilities.</p>
+      <p>In the Scenario lab, the difference for a price index is the percentage gap relative to the path without that event. For the yield and VIX the gaps are in basis points and points respectively. The CSV includes your current settings and the paths they generate. The printable PDF always shows the original preset.</p>
+    </details>
+    <details id="encoding"><summary>How do market moves become phasors?</summary>
+      <p>For each price series we take the natural log of the ratio between successive levels. We use changes in basis points for the Treasury yield and point changes for VIX. We subtract the average of the previous 20 changes and divide by their population standard deviation. The year begins with synthetic history for that calculation.</p>
+      <p>Call this standardized difference <i>z</i>. In the EconoPhasor approach, the arrow angle in degrees is 180 × tanh(<i>z</i>). Its length is |tanh(<i>z</i>)|. An ordinary move near the recent mean gives a short arrow, even if the market rose that day.</p>
+      <p>The angle represents a change relative to recent moves. It provides no evidence that markets repeat in cycles. Positive and negative extremes both approach the left edge of the wheel.</p>
+      <button data-help="phase">Explore the wheel <svg><use href="#arrow"/></svg></button>
+    </details>
+    <details id="scores"><summary>How do the interaction views differ?</summary>
+      <p><strong>60 sessions</strong> shows Pearson correlation of daily changes ending at the selected session. It first appears at session 060. <strong>2021–25</strong> uses the calibration sample. <strong>2026</strong> uses a separate sample through December 24. Both historical matrices stay fixed when you change the simulation. A positive correlation means above-average moves in one market tend to accompany above-average moves in the other. It does not establish cause.</p>
+      <p>All correlation views use log returns for prices, basis-point changes for the yield and point changes for VIX. A yield increase has a different meaning from a bond price increase. Comparing the windows illustrates variation over time, without testing whether the difference is statistically significant.</p>
+      <p><strong>Phasors</strong> uses only the two arrows at the selected session. Their score can be positive even when one market rises and the other falls.</p>
+      <p>The interaction for two arrows is their dot product. Multiply both lengths by the cosine of their angle difference. Gold cells indicate a positive score, blue a negative one. A score near zero can mean short arrows or an angle close to 90°. Each diagonal entry is a squared length.</p>
+      <p>Alignment is the length of the average of the nine arrows on a scale of 0 to 1. Neither measure establishes correlation over time, a causal link or a trading opportunity.</p>
+      <button data-help="matrix">Explore the interactions <svg><use href="#arrow"/></svg></button>
+    </details>
+    <details><summary>How do policy and global events enter the story?</summary>
+      <p>The <a href="https://www.federalreserve.gov/aboutthefed/fedexplained/monetary-policy.htm" target="_blank" rel="noopener">Federal Reserve</a> explains how monetary policy influences financial conditions. Congress and the administration can influence demand through <a href="https://www.imf.org/en/Publications/fandd/issues/Series/Back-to-Basics/Fiscal-Policy" target="_blank" rel="noopener">taxes and spending</a>. The long-term <a href="https://home.treasury.gov/policy-issues/financing-the-government/interest-rate-statistics/interest-rates-frequently-asked-questions" target="_blank" rel="noopener">Treasury yield</a> can move differently from a short-term policy rate.</p>
+      <p>Oil prices can react to disruptions in supply or changes in demand. The <a href="https://www.eia.gov/finance/markets/crudeoil/spot_prices.php" target="_blank" rel="noopener">U.S. Energy Information Administration</a> describes those channels. <a href="https://www.cboe.com/tradable-products/vix/" target="_blank" rel="noopener">Cboe</a> explains what volatility implied by options means. These references provide background. The model’s event timing and magnitudes are invented.</p>
+    </details>
+  </div>
+</section>
+</main>
+<footer><div class="wrap foot"><a class="brand" href="#overview"><img src="assets/mark.svg" alt="" width="40" height="40"><span>EconoPhasor<small>by Dibakar Sigdel</small></span></a>
+  <span>For educational purposes only. Not financial advice.</span><a href="#overview" class="top">Back to top <svg><use href="#down"/></svg></a></div></footer>
+</body>
+</html>
